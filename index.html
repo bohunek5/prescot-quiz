@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>PRESCOT — dostęp do quizów</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#212a35;background:#f4f4f5;line-height:1.5;color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px}main{width:min(440px,100%)}.logo{width:218px;height:auto;display:block;margin:0 0 42px}.card{background:#fff;border:1px solid #dedfe2;border-radius:18px;padding:32px}.eyebrow{color:#c64625;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}h1{font-size:30px;font-weight:650;line-height:1.2;letter-spacing:-.03em;margin:0 0 26px}label{display:block;font-size:15px;margin-bottom:7px}input{width:100%;font:inherit;border:1px solid #bfc3c8;border-radius:9px;padding:12px 14px;background:white;margin-bottom:18px;min-width:0}button{width:100%;font:inherit;font-weight:600;min-height:48px;color:white;background:#212a35;border:0;border-radius:9px;padding:12px 18px;cursor:pointer}button:disabled{opacity:.65;cursor:wait}input:focus-visible,button:focus-visible{outline:3px solid #df795a;outline-offset:3px}#error{min-height:22px;font-size:14px;color:#a02f36;margin:15px 0 0}.note{font-size:13px;color:#60656d;margin:20px 0 0;text-align:center}@media(max-width:420px){body{padding:20px}.card{padding:24px}.logo{margin-bottom:30px}}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI2LjQuMSwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZlcnNpb249IjEuMSIgaWQ9IldhcnN0d2FfMSIgeD0iMHB4IiB5PSIwcHgiIHZpZXdCb3g9IjAgMCA0OTIgNzAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDkyIDcwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlPgoJLnN0MHtmaWxsOiMyMTJBMzU7fQoJLnN0MXtmaWxsOiNFMTRFMjY7fQo8L3N0eWxlPgo8Zz4KCTxnPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yOC43LDQzLjloLTYuN3YyMEg5LjR2LTU0aDE5LjNjMTEsMCwxOS43LDQuOSwxOS43LDE3QzQ4LjUsMzguOCwzOS44LDQzLjksMjguNyw0My45eiBNMjYuOSwxOS42SDIydjE0LjUgICAgaDQuOWM0LjksMCw4LjctMS43LDguNy03LjNDMzUuNiwyMS4zLDMxLjgsMTkuNiwyNi45LDE5LjZ6Ii8+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTgyLjcsNjMuOEw3MS4zLDQzLjJoLTR2MjAuN0g1NC42di01NGgxOS40YzEwLjMsMCwyMC4yLDQuNCwyMC4yLDE2LjJjMCwxMC4zLTYuNiwxNC4yLTEwLjYsMTUuNWwxMy43LDIyLjMgICAgSDgyLjd6IE03Mi4zLDE5LjZoLTV2MTMuOWg1YzQuNywwLDkuMi0xLjQsOS4yLTdDODEuNSwyMC44LDc3LDE5LjYsNzIuMywxOS42eiIvPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMDEuNiw2My44di01NGgzNXYxMC4xaC0yMi40djExaDIxLjFWNDFoLTIxLjF2MTIuNWgyMy4xdjEwLjNIMTAxLjZ6Ii8+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTE2MC42LDY0LjhjLTcuOCwwLTE0LjgtNC4xLTE5LjItOC4xbDYuMy05LjJjMy45LDQuMSw5LjksNi44LDE0LjEsNi44YzQuMSwwLDcuMi0yLDcuMi01LjYgICAgYzAtMy43LTQtNS4xLTYuMy01LjljLTIuMy0wLjktNi40LTIuMy04LjItMy4xYy0xLjMtMC42LTQuMS0xLjYtNi40LTMuOWMtMi4zLTIuMi00LjItNS4zLTQuMi0xMC40YzAtNS4yLDIuNS05LjIsNS42LTExLjggICAgYzMuMS0yLjYsOC00LjMsMTQuMi00LjNjNi4zLDAsMTMuNSwzLDE3LjEsNi43bC01LjQsOC44Yy0zLjEtMy4xLTgtNS41LTEyLjEtNS41Yy00LjEsMC03LDEuNi03LDQuOWMwLDMuMywzLjEsNC41LDUuNSw1LjUgICAgYzIuMywwLjksNi4zLDIuMyw4LjEsMy4xYzYuOSwyLjUsMTEuNyw3LDExLjcsMTQuOEMxODEuNiw1OSwxNzEuMSw2NC44LDE2MC42LDY0Ljh6Ii8+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTIxNCw2NC44Yy0xNS45LDAtMjguMy0xMC41LTI4LjMtMjcuOUMxODUuNiwxOS40LDE5OC4yLDksMjE0LDljMTEuMSwwLDE3LjEsNC42LDE4LjYsNi4xbC0zLjksMTAuNSAgICBjLTEtMS4zLTYuOC01LjYtMTMuOS01LjZjLTkuMiwwLTE2LjIsNi4xLTE2LjIsMTYuN3M3LjQsMTYuNiwxNi4yLDE2LjZjNi43LDAsMTEuNi0yLjcsMTQuNi01LjdsNC4yLDkuOSAgICBDMjMwLjcsNjAuMiwyMjUsNjQuOCwyMTQsNjQuOHoiLz4KCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjYyLjgsNjQuOGMtMTYsMC0yOC43LTEwLjQtMjguNy0yNy45czEyLjYtMjcuOSwyOC43LTI3LjljMTYsMCwyOC43LDEwLjUsMjguNywyNy45UzI3OC44LDY0LjgsMjYyLjgsNjQuOHogICAgIE0yNjIuOCwxOS43Yy05LDAtMTUuOCw2LjUtMTUuOCwxNi44YzAsMTAuMyw2LjgsMTYuOSwxNS44LDE2LjljOSwwLDE1LjgtNi42LDE1LjgtMTYuOUMyNzguNiwyNi4zLDI3MS44LDE5LjcsMjYyLjgsMTkuN3oiLz4KCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzE3LjEsMTkuOHY0NGgtMTIuN3YtNDRoLTEzLjl2LTEwSDMzMXYxMEgzMTcuMXoiLz4KCTwvZz4KCTxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0zNTEuMyw2My44di01NGgxMi42djQzLjVoMTguN3YxMC41SDM1MS4zeiIvPgoJPHBhdGggY2xhc3M9InN0MSIgZD0iTTM4OC43LDYzLjh2LTU0aDM1djEwLjVoLTIyLjR2MTAuNmgyMC41VjQxaC0yMC41djEyLjFoMjIuNHYxMC43SDM4OC43eiIvPgoJPGc+CgkJPHJlY3QgeD0iNDMyLjYiIHk9IjMwLjkiIGNsYXNzPSJzdDEiIHdpZHRoPSIxNy4yIiBoZWlnaHQ9IjEwLjEiLz4KCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNNDUwLjksOS44aC0xOC4zdjEwLjVoMTIuNmg2LjRjMTAuMywwLDE2LDYuMywxNiwxNi41YzAsMTAtNiwxNi4zLTE2LDE2LjNoLTYuNGgtMTIuNnYxMC43aDE4LjMgICAgYzE3LjEsMCwyOS42LTguOSwyOS42LTI3QzQ4MC41LDE4LjgsNDY3LjksOS44LDQ1MC45LDkuOHoiLz4KCTwvZz4KPC9nPgo8L3N2Zz4K" alt="PRESCOT" width="246" height="36">
+<div class="card">
+<p class="eyebrow">Dla prowadzącego</p>
+<h1>Quizy wiedzy</h1>
+<form id="unlock">
+<label for="username">Login</label>
+<input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="password">Hasło</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+<button id="submit" type="submit">Otwórz quizy</button>
+<p id="error" role="alert" aria-live="polite"></p>
+</form>
+</div>
+<p class="note">Po odświeżeniu strony zaloguj się ponownie.</p>
+<noscript>Włącz JavaScript, aby otworzyć quizy.</noscript>
+</main>
+<script>
+(() => {
+  'use strict';
+  const config={"salt":"zI+JuDxwSZ58wXg/2BxavQ==","iv":"WGV7WU7coMit+fgb","iterations":600000,"context":"prescot-quiz-v1","payload":"quiz.enc"};
+  const $=id=>document.getElementById(id),form=$('unlock'),username=$('username'),password=$('password'),submit=$('submit'),error=$('error');
+  const bytes=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(submit.disabled)return;
+    submit.disabled=true;submit.textContent='Otwieranie…';error.textContent='';
+    let phase='browser';
+    try{
+      if(!crypto.subtle)throw new Error('unsupported');
+      phase='network';
+      const response=await fetch(new URL(config.payload,location.href),{cache:'no-store',credentials:'omit'});
+      if(!response.ok)throw new Error('download');
+      const encrypted=await response.arrayBuffer();phase='credentials';
+      const raw=new TextEncoder().encode(username.value.trim()+'\0'+password.value);password.value='';
+      const material=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);raw.fill(0);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(config.salt),iterations:config.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(config.iv),additionalData:new TextEncoder().encode(config.context)},key,encrypted);
+      const html=new TextDecoder('utf-8',{fatal:true}).decode(plain);
+      username.value='';
+      document.open();document.write(html);document.close();
+    }catch(_){
+      password.value='';submit.disabled=false;submit.textContent='Otwórz quizy';
+      error.textContent=phase==='credentials'?'Nieprawidłowy login lub hasło.':phase==='browser'?'Otwórz stronę przez HTTPS w aktualnej przeglądarce.':'Nie udało się pobrać quizu. Spróbuj ponownie.';
+      password.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
